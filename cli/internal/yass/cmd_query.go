@@ -213,6 +213,7 @@ func emitSlot(out *[]string, s *Slot, ins []insertion) error {
 	var body []string
 	for _, o := range s.Obligations {
 		dropped := false
+		commented := false
 		for _, in := range ins {
 			if in.before != o {
 				continue
@@ -221,7 +222,12 @@ func emitSlot(out *[]string, s *Slot, ins []insertion) error {
 				dropped = true
 				continue
 			}
-			body = append(body, "# CONFORMS: "+in.source)
+			// One comment per inlining: the run one carrier's CONFORMS
+			// inserts, not one comment per inserted obligation.
+			if !commented {
+				body = append(body, "# CONFORMS: "+in.source)
+				commented = true
+			}
 			lines, err := obligationLines(in.obl, in.guard)
 			if err != nil {
 				return err

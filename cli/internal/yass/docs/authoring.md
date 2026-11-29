@@ -94,7 +94,7 @@ channel forces authors (especially LLMs) to express intent as obligations, or no
 all.
 
 Note: the only comments yass emits are tooling-generated: provenance comments on
-resolved fragments (`# CONFORMS: ...` on an inlined obligation, `# USES: ...` on an
+resolved fragments (`# CONFORMS: ...` once per inlining, `# USES: ...` on an
 appended design), and the length line `yass docs` writes before a document over 200
 lines. Those are not an author-facing channel, and should not become one.
 

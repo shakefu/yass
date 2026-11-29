@@ -1297,6 +1297,7 @@ func TestQueryFileEmitsPreambleAlone(t *testing.T) {
 	}
 }
 
+// yass: 04-query@Resolution::RETURN[6]#12bbcc2e
 func TestQueryResolution(t *testing.T) {
 	dir := project(t)
 	got := run(dir, "query", "a@Alpha")
@@ -1307,13 +1308,11 @@ func TestQueryResolution(t *testing.T) {
 		"INPUT:",
 		"# CONFORMS: Beta::RETURN",
 		"- MUST: give back the goods",
-		"# CONFORMS: Beta::RETURN",
 		"- WHEN: it is cold",
 		"  MUST: give back a coat",
 		"# CONFORMS: sub/b@Beta::RETURN",
 		"- WHEN: it is raining",
 		"  MUST: return b",
-		"# CONFORMS: sub/b@Beta::RETURN",
 		"- WHEN: it is raining and it is cold",
 		"  MUST: return a coat",
 		"- WHEN: it is raining",

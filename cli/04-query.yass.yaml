@@ -98,7 +98,7 @@ RETURN:
   MUST: append that design exactly once, in the order it was first referenced
 - WHEN: an obligation carries a SEE
   MUST: leave the obligation exactly as written, because SEE imposes nothing beyond the obligation's own prose
-- MUST: "precede each inserted obligation with a comment line holding `# CONFORMS: ` followed by the source ref target as written"
+- MUST: "precede each inlining with a comment line holding `# CONFORMS: ` followed by the source ref target as written"
 - MUST: "precede each appended design document with a comment line holding `# USES: ` followed by the source ref target as written"
 - WHEN: the carrier obligation carries a guard and an inserted obligation carries none
   MUST: "emit the inserted obligation with a `WHEN` whose value is the carrier's guard prose, written before every other key of that obligation"
