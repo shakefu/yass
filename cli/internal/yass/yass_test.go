@@ -1337,6 +1337,57 @@ func TestQueryResolution(t *testing.T) {
 	}
 }
 
+// yass: 04-query@Resolution::RETURN[6]#12bbcc2e
+func TestQueryRepeatedConformsKeepTheirOwnComments(t *testing.T) {
+	// A draft obligation may repeat CONFORMS; loading keeps each relation
+	// and validation rejects the draft, so every reference's run is its
+	// own inlining and keeps its own comment — including two references
+	// whose target text is identical.
+	dir := t.TempDir()
+	write(t, dir, "root.yass.yaml", modeline+`---
+description: d
+version: v1
+---
+spec: R
+INPUT:
+- CONFORMS: m@A::RETURN
+  CONFORMS: m@B::RETURN
+- CONFORMS: m@A::RETURN
+  CONFORMS: m@A::RETURN
+`)
+	write(t, dir, "m.yass.yaml", modeline+`---
+description: m
+version: v1
+---
+spec: A
+RETURN:
+- MUST: from a
+---
+spec: B
+RETURN:
+- MUST: from b
+`)
+	got := run(dir, "query", "root@R")
+	wantStatus(t, got, ExitOK)
+	want := strings.Join([]string{
+		"---",
+		"spec: R",
+		"INPUT:",
+		"# CONFORMS: m@A::RETURN",
+		"- MUST: from a",
+		"# CONFORMS: m@B::RETURN",
+		"- MUST: from b",
+		"# CONFORMS: m@A::RETURN",
+		"- MUST: from a",
+		"# CONFORMS: m@A::RETURN",
+		"- MUST: from a",
+		"",
+	}, "\n")
+	if got.stdout != want {
+		t.Fatalf("each inlining names its own source:\ngot:\n%s\nwant:\n%s", got.stdout, want)
+	}
+}
+
 func TestQueryRawResolvesNothing(t *testing.T) {
 	dir := project(t)
 	got := run(dir, "query", "--raw", "a@Alpha")
