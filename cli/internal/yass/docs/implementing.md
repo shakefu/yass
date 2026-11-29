@@ -28,7 +28,7 @@ A queried fragment is already resolved one level deep. Each relation asks someth
 different of the code:
 
 - **Slot-targeted `CONFORMS`** (`path@Name::SLOT`). The target slot's obligations are
-  spliced in front of the carrier, each under a `# CONFORMS:` comment, with the
+  spliced in front of the carrier under one `# CONFORMS:` comment, with the
   carrier's guard conjoined into its own. They bind your code exactly as the spec's own
   obligations do.
 - **Whole-spec `CONFORMS`** (`path@Name`, no slot). Nothing is inlined. Your code must

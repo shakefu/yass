@@ -99,7 +99,7 @@ How a spec points at another spec, slot, or design, what each relation binds, an
 
 ## Provenance (emitted fragments)
 
-- Inlined obligations carry a YAML comment naming the source, e.g.
+- Inlined obligations sit under one YAML comment naming the source, e.g.
   `# CONFORMS: db/user@User::RETURN`. Appended design blocks carry the same, e.g.
   `# USES: StartupSequence`.
 - An emitted fragment identifies the **queried** spec; there is **no host `file:`

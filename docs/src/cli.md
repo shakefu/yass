@@ -126,8 +126,8 @@ emits that slot under the spec name, and a design target emits its design block.
 
 By default, query resolves one level of references:
 
-- Slot-targeted `CONFORMS` inserts the referenced obligations before the carrier,
-  with provenance comments. Guarded carriers and guarded inserted obligations
+- Slot-targeted `CONFORMS` inserts the referenced obligations before the carrier
+  under one provenance comment. Guarded carriers and guarded inserted obligations
   have their guards conjoined.
 - `USES` appends the referenced design once per fragment, with provenance.
 - Whole-spec `CONFORMS` and `SEE` remain as authored references.
