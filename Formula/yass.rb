@@ -2,26 +2,26 @@
 class Yass < Formula
   desc "Read-only CLI serving yass spec sets to coding agents"
   homepage "https://github.com/shakefu/yass"
-  version "0.16.0"
+  version "0.16.1"
   license "AGPL-3.0-only"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/shakefu/yass/releases/download/v0.16.0/yass_0.16.0_darwin_arm64.tar.gz"
-      sha256 "3f125e6a46a9b744edb00dea4609d59cfe9bd1817bb6fc196424bc707fcd63ac"
+      url "https://github.com/shakefu/yass/releases/download/v0.16.1/yass_0.16.1_darwin_arm64.tar.gz"
+      sha256 "e260b9d0b2fe940ef8e13ccf121134b94e4ae3e3d889f80ed1c85b225b2fac7f"
     else
-      url "https://github.com/shakefu/yass/releases/download/v0.16.0/yass_0.16.0_darwin_amd64.tar.gz"
-      sha256 "fd02ad713af0ab8803b30a388bd6f8236c9eabbf10ab50581746d65bf1ab2e54"
+      url "https://github.com/shakefu/yass/releases/download/v0.16.1/yass_0.16.1_darwin_amd64.tar.gz"
+      sha256 "791278d7406eda242606809af894819d23c18f5a9593ca20c8d8c432e6fb3c24"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/shakefu/yass/releases/download/v0.16.0/yass_0.16.0_linux_arm64.tar.gz"
-      sha256 "e34113464f1d39799263267b3436b621e53d78506aa166974278435dd1706ecc"
+      url "https://github.com/shakefu/yass/releases/download/v0.16.1/yass_0.16.1_linux_arm64.tar.gz"
+      sha256 "9dfe6efd0694fb3b2b1b0dc147a9af0c2b4b3a827a1e29057b81794ee63b6a64"
     else
-      url "https://github.com/shakefu/yass/releases/download/v0.16.0/yass_0.16.0_linux_amd64.tar.gz"
-      sha256 "eece3bf1e8833ee7831f7f8604aef0fcfea14abe7faf818886326a0f3f21698b"
+      url "https://github.com/shakefu/yass/releases/download/v0.16.1/yass_0.16.1_linux_amd64.tar.gz"
+      sha256 "850fb9f6c43b9fbdf0910a5cc6600582718842952bc1ac102d309b0e95bc8d3d"
     end
   end
 
@@ -30,6 +30,6 @@ class Yass < Formula
   end
 
   test do
-    assert_match "yass 0.16.0", shell_output("#{bin}/yass --version")
+    assert_match "yass 0.16.1", shell_output("#{bin}/yass --version")
   end
 end

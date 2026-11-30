@@ -2,6 +2,17 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## v0.16.1 - 2026-11-30
+#### Bug Fixes
+- (**cli**) keep a provenance comment for every inlining on one carrier - (7158963) - Jacob Alheid
+- (**cli**) write each # CONFORMS comment once per inlining - (20e810a) - Jacob Alheid
+#### Documentation
+- (**cli**) say which obligations --missing lists, and what changes a stamp - (20eab4f) - Jacob Alheid
+- (**cli**) state what a stamp covers and what the citation reports leave out - (6bf6f0c) - Jacob Alheid
+- (**cli**) add cite and citations to the overview block and complete the implement path - (1e76adb) - Jacob Alheid
+
+- - -
+
 ## v0.16.0 - 2026-11-28
 #### Features
 - (**cli**) add yass citations to check the citations tests carry - (810e1bf) - Jacob Alheid
